@@ -3,20 +3,24 @@ document.addEventListener('DOMContentLoaded', function () {
     var taskInput = document.getElementById('task-input');
     var taskList = document.getElementById('task-list');
 
-    function createTaskElement(text) {
+    function createTaskElement(task) {
         var li = document.createElement('li');
+        li.dataset.id = task.id;
+        if (task.completed) li.classList.add('completed');
+
         var span = document.createElement('span');
-        span.textContent = text;
+        span.textContent = task.text;
         li.appendChild(span);
 
         var actions = document.createElement('div');
         actions.className = 'task-actions';
 
         var completeBtn = document.createElement('button');
-        completeBtn.textContent = 'Done';
+        completeBtn.textContent = task.completed ? 'Undo' : 'Done';
         completeBtn.className = 'complete-btn';
         completeBtn.addEventListener('click', function () {
-            li.classList.toggle('completed');
+            TaskStorage.toggleTask(task.id);
+            renderTasks();
         });
         actions.appendChild(completeBtn);
 
@@ -24,7 +28,8 @@ document.addEventListener('DOMContentLoaded', function () {
         deleteBtn.textContent = 'Delete';
         deleteBtn.className = 'delete-btn';
         deleteBtn.addEventListener('click', function () {
-            taskList.removeChild(li);
+            TaskStorage.removeTask(task.id);
+            renderTasks();
         });
         actions.appendChild(deleteBtn);
 
@@ -32,12 +37,21 @@ document.addEventListener('DOMContentLoaded', function () {
         return li;
     }
 
+    function renderTasks() {
+        taskList.innerHTML = '';
+        var tasks = TaskStorage.load();
+        tasks.forEach(function (task) {
+            taskList.appendChild(createTaskElement(task));
+        });
+    }
+
     addBtn.addEventListener('click', function () {
         var text = taskInput.value.trim();
         if (text === '') return;
-        taskList.appendChild(createTaskElement(text));
+        TaskStorage.addTask(text);
         taskInput.value = '';
         taskInput.focus();
+        renderTasks();
     });
 
     taskInput.addEventListener('keypress', function (e) {
@@ -45,4 +59,6 @@ document.addEventListener('DOMContentLoaded', function () {
             addBtn.click();
         }
     });
+
+    renderTasks();
 });
