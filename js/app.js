@@ -3,14 +3,22 @@ document.addEventListener('DOMContentLoaded', function () {
     var taskInput = document.getElementById('task-input');
     var taskList = document.getElementById('task-list');
 
-    addBtn.addEventListener('click', function () {
-        var text = taskInput.value.trim();
-        if (text === '') return;
-
+    function createTaskElement(text) {
         var li = document.createElement('li');
         var span = document.createElement('span');
         span.textContent = text;
         li.appendChild(span);
+
+        var actions = document.createElement('div');
+        actions.className = 'task-actions';
+
+        var completeBtn = document.createElement('button');
+        completeBtn.textContent = 'Done';
+        completeBtn.className = 'complete-btn';
+        completeBtn.addEventListener('click', function () {
+            li.classList.toggle('completed');
+        });
+        actions.appendChild(completeBtn);
 
         var deleteBtn = document.createElement('button');
         deleteBtn.textContent = 'Delete';
@@ -18,9 +26,23 @@ document.addEventListener('DOMContentLoaded', function () {
         deleteBtn.addEventListener('click', function () {
             taskList.removeChild(li);
         });
-        li.appendChild(deleteBtn);
+        actions.appendChild(deleteBtn);
 
-        taskList.appendChild(li);
+        li.appendChild(actions);
+        return li;
+    }
+
+    addBtn.addEventListener('click', function () {
+        var text = taskInput.value.trim();
+        if (text === '') return;
+        taskList.appendChild(createTaskElement(text));
         taskInput.value = '';
+        taskInput.focus();
+    });
+
+    taskInput.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            addBtn.click();
+        }
     });
 });

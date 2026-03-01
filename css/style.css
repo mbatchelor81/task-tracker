@@ -73,6 +73,24 @@ h1 {
     color: #999;
 }
 
+.task-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.complete-btn {
+    background: #66bb6a;
+    color: #fff;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.complete-btn:hover {
+    background: #43a047;
+}
+
 .delete-btn {
     background: #e57373;
     color: #fff;
@@ -80,4 +98,8 @@ h1 {
     padding: 4px 10px;
     border-radius: 4px;
     cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #e53935;
 }
