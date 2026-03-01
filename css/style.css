@@ -103,3 +103,31 @@ h1 {
 .delete-btn:hover {
     background: #e53935;
 }
+
+#filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.filter-btn {
+    flex: 1;
+    padding: 8px;
+    background: #e0e0e0;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.filter-btn.active {
+    background: #5c6bc0;
+    color: #fff;
+}
+
+#task-count {
+    text-align: center;
+    margin-top: 12px;
+    color: #888;
+    font-size: 13px;
+}

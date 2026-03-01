@@ -2,6 +2,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var addBtn = document.getElementById('add-btn');
     var taskInput = document.getElementById('task-input');
     var taskList = document.getElementById('task-list');
+    var taskCount = document.getElementById('task-count');
+    var filterBtns = document.querySelectorAll('.filter-btn');
+    var currentFilter = 'all';
 
     function createTaskElement(task) {
         var li = document.createElement('li');
@@ -40,9 +43,16 @@ document.addEventListener('DOMContentLoaded', function () {
     function renderTasks() {
         taskList.innerHTML = '';
         var tasks = TaskStorage.load();
-        tasks.forEach(function (task) {
+        var filtered = tasks.filter(function (task) {
+            if (currentFilter === 'active') return !task.completed;
+            if (currentFilter === 'completed') return task.completed;
+            return true;
+        });
+        filtered.forEach(function (task) {
             taskList.appendChild(createTaskElement(task));
         });
+        var remaining = tasks.filter(function (t) { return !t.completed; }).length;
+        taskCount.textContent = remaining + ' task' + (remaining !== 1 ? 's' : '') + ' remaining';
     }
 
     addBtn.addEventListener('click', function () {
@@ -58,6 +68,15 @@ document.addEventListener('DOMContentLoaded', function () {
         if (e.key === 'Enter') {
             addBtn.click();
         }
+    });
+
+    filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            filterBtns.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            renderTasks();
+        });
     });
 
     renderTasks();
